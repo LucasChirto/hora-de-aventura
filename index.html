@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Guerra de Cartas - Hora de Aventura</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="start-screen">
+    <button id="start-button">COMEÇAR GUERRA DE CARTAS!</button>
+  </div>
+
+ <div id="game-container" class="hidden">
+  <h1>Adventure Time Card Wars Kingdom</h1>
+
+  <div id="game-board">
+    <div id="player-area"> 
+      <div id="controls">
+        <button id="manual-button" onclick="showManual()">Manual do Jogo</button>
+        <p>Escolha um atributo:</p>
+        <button onclick="playTurn('ataque')">Ataque</button>
+        <button onclick="playTurn('defesa')">Defesa</button>
+        <button onclick="playTurn('magia')">Magia</button>
+        <button onclick="playTurn('velocidade')">Velocidade</button>
+      </div>
+      <div id="player-card" class="card"></div>
+    </div>
+    <div id="opponent-area">
+      <div id="opponent-card" class="card"></div>
+      
+      <div id="opponent-info-box"> 
+        <div id="scoreboard"></div>
+        <div id="deck-counts"></div>
+      </div>
+    </div>
+    </div> <div id="game-info">
+    <div id="result"></div>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

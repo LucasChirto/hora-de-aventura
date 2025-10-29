@@ -1,0 +1,463 @@
+body {
+  font-family: 'Comic Sans MS', cursive;
+  background-image: url('images/fundo_jogo.jpg');
+  background-size: cover; 
+  background-repeat: no-repeat;
+  background-position: center; 
+  background-attachment: fixed; 
+  background-color: #8BC34A; 
+  
+  color: #333;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+    color: #a0522d;
+    border-bottom: 3px solid #a0522d;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+#game-board {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 40px auto; 
+  background-color: #a0522d; 
+  border: 10px solid #8B4513; 
+  border-radius: 15px;
+  padding: 30px; 
+  box-shadow: 10px 10px 0px #333; 
+  background-image: repeating-linear-gradient(
+    135deg,
+    #a0522d,
+    #a0522d 15px,
+    #8b4513 15px,
+    #8b4513 16px
+  );
+  width: fit-content; 
+}
+
+#player-area {
+  display: flex; /* Permite colocar a carta e os controles lado a lado */
+  align-items: center; /* Centraliza verticalmente os itens */
+  gap: 15px; /* Pequena separação entre os botões e a carta */
+}
+
+/* --- NOVO ESTILO PARA A ÁREA DO OPONENTE (CARTA + INFORMAÇÕES) --- */
+#opponent-area {
+  display: flex;
+  align-items: center; /* Centraliza verticalmente os itens */
+  gap: 15px; 
+}
+
+/* NOVO: Estilo para o Placar e Contagem de Cartas */
+#opponent-info-box {
+  display: flex;
+  flex-direction: column; /* Coloca placar e contagem de baralho em coluna */
+  gap: 10px; /* Espaço entre scoreboard e deck-counts */
+}
+
+
+/* --- Estilo da Carta --- */
+
+.card {
+  border: 4px solid #333; 
+  border-radius: 12px;
+  width: 250px; 
+  height: 380px; 
+  padding: 10px; 
+  box-shadow: 5px 5px 0px #a0522d; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.card h3 {
+    text-align: center;
+    color: #e91e63; 
+    margin-top: 0;
+    margin-bottom: 5px; 
+    padding-bottom: 5px;
+    border-bottom: 2px dashed #ccc;
+    font-size: 1.5em; 
+}
+
+/* Estilos para a Imagem da Carta */
+.card-image-container {
+    width: 100%;
+    height: 140px; 
+    margin: 5px 0; 
+    border: 2px solid #a0522d; 
+    border-radius: 8px;
+    overflow: hidden; 
+    background-color: #f0f0f0; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.card-placeholder {
+    font-size: 4em;
+    font-weight: bold;
+    color: #a0522d;
+}
+
+/* Ajustes finos no texto */
+.card p {
+    margin: 3px 0;
+    font-size: 0.95em;
+}
+
+.card-attribute {
+    padding: 2px 0; 
+    font-size: 0.95em; 
+    font-weight: bold;
+    line-height: 1.3; 
+}
+
+/* Destaque para o valor mais alto da carta */
+.card-attribute.top-value {
+    color: #4CAF50; 
+    font-size: 1.0em;
+    border-left: 4px solid #4CAF50;
+    padding-left: 5px;
+}
+
+/* Estilo para o destaque do atributo escolhido */
+.card-attribute.highlight {
+    background-color: #ffe082;
+    border: 1px solid #ffc107; 
+    border-radius: 5px;
+    font-weight: 900;
+    color: #000;
+    padding: 4px 8px; 
+    box-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
+}
+
+.card.winner {
+  animation: winnerGlow 1s ease-in-out infinite alternate;
+  transform: scale(1.05); 
+  box-shadow: 0 0 15px gold; 
+}
+
+@keyframes winnerGlow {
+  0% { box-shadow: 0 0 5px gold; border-color: gold; }
+  50% { box-shadow: 0 0 30px gold; border-color: #ffd700; }
+  100% { box-shadow: 0 0 5px gold; border-color: gold; }
+}
+
+/* --- Estilo dos Controles e Botões --- */
+#controls {
+  margin-top: 0; /* Remove a margem superior desnecessária */
+  display: flex; 
+  flex-direction: column; /* Coloca os botões em coluna (vertical) */
+  align-items: flex-start; /* Alinha os botões à esquerda */
+}
+
+#controls p {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left; /* Garante que o texto 'Escolha um atributo' esteja alinhado à esquerda */
+}
+
+#controls button {
+  margin: 5px 0; /* Ajusta a margem vertical entre os botões */
+  padding: 12px 25px; 
+  font-size: 18px; 
+  cursor: pointer;
+  border: 3px solid #333; 
+  border-radius: 8px;
+  background-color: #4CAF50; 
+  color: white;
+  font-weight: bold;
+  box-shadow: 3px 3px 0px #1b5e20; 
+  transition: background-color 0.1s;
+  width: 100%; /* Faz com que todos os botões tenham a mesma largura */
+  max-width: 150px; /* Limita a largura dos botões */
+}
+
+#controls button:hover:not(:disabled) {
+    background-color: #66BB6A;
+}
+
+#controls button:active:not(:disabled) {
+    box-shadow: 1px 1px 0px #1b5e20; 
+    transform: translate(2px, 2px);
+}
+
+#controls button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    background-color: #aaa;
+    box-shadow: none;
+}
+
+#game-info {
+    display: flex;
+    justify-content: center;
+    flex-direction: column; 
+    align-items: center;
+    margin-top: 20px;
+}
+
+#result {
+    font-size: 2em; 
+    font-weight: 900;
+    margin: 20px 0;
+    color: #e91e63; 
+    text-shadow: 2px 2px #fff; 
+}
+
+#scoreboard {
+    font-size: 1.2em;
+    border: 3px solid #333;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 4px 4px 0px #333; 
+    text-align: left;
+}
+
+#deck-counts {
+    font-size: 1.2em;
+    border: 3px solid #333;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 4px 4px 0px #333; 
+    text-align: left;
+}
+
+#start-screen {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('images/fundo_principal.jpg'); 
+  background-size: cover; 
+  background-position: center; 
+  background-color: #000;
+  
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  flex-direction: column; 
+  z-index: 1000;
+}
+
+body {
+    background-color: transparent; 
+}
+
+#start-button {
+  padding: 20px 40px;
+  font-size: 2.2em;
+  font-family: 'Comic Sans MS', cursive;
+  font-weight: bold;
+  color: white;
+  background-color: #e91e63; 
+  border: 5px solid #a0522d; 
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 7px 7px 0px #a0522d; 
+  transition: all 0.2s ease;
+  animation: pulse 1.5s infinite alternate; 
+}
+
+#start-button:hover {
+  background-color: #ff4081;
+  box-shadow: 9px 9px 0px #a0522d;
+  transform: translate(-2px, -2px); 
+}
+
+#start-button:active {
+  box-shadow: 2px 2px 0px #a0522d;
+  transform: translate(5px, 5px); 
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.visible {
+  display: block !important;
+}
+
+body {
+    background-color: transparent; 
+}
+
+.card-back {
+    background-color: #00796B !important; 
+    background-image: repeating-linear-gradient(
+        45deg,
+        #004D40,
+        #004D40 10px,
+        #00796B 10px,
+        #00796B 20px
+    ) !important; 
+    
+    box-shadow: 0 0 15px 5px rgba(0, 105, 92, 0.7); 
+    border-color: #FFEB3B !important; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.card-back * {
+    visibility: hidden;
+}
+
+.card-back .card-placeholder {
+    visibility: visible;
+    color: #FFEB3B;
+    font-size: 8em;
+    animation: glowBack 2s infinite alternate; 
+}
+
+@keyframes glowBack {
+    0% { text-shadow: 0 0 5px #ffeb3b; }
+    100% { text-shadow: 0 0 15px #ffd700; }
+}
+
+.card-casta-default {
+    background-color: #fffacd;
+}
+
+.card-casta-Hero,
+.card-casta-Spirit-Hero {
+    background-color: #42a5f5; 
+}
+
+.card-casta-Candy-Kingdom,
+.card-casta-Buntler,
+.card-casta-Citizen {
+    background-color: #ff80ab; 
+}
+
+.card-casta-Nightosphere-Vampire,
+.card-casta-Nightosphere,
+.card-casta-Undead {
+    background-color: #a52a2a;
+    color: #fff; 
+}
+
+.card-casta-Ice-Kingdom,
+.card-casta-MerKingdom {
+    background-color: #81d4fa; 
+}
+
+
+.card-casta-Lump-Space {
+    background-color: #9c27b0; 
+    color: #fff; 
+}
+
+.card-casta-Cosmic,
+.card-casta-Magic,
+.card-casta-Magic-Elastic,
+.card-casta-Wizard,
+.card-casta-Cosmic-Curse {
+    background-color: #212121;
+    color: #fff; 
+}
+
+/* Tecnologia / Companheiros */
+.card-casta-Companion-Tech,
+.card-casta-Companiom-Tech,
+.card-casta-Royal-Rainbow {
+    background-color: #ffeb3b; /* Amarelo Brilhante (BMO) */
+}
+
+/* Reino de Fogo */
+.card-casta-Fire-Kingdom {
+    background-color: #ff7043; /* Laranja Fogo */
+}
+
+/* Outros Específicos */
+.card-casta-Gram {
+    background-color: #aed581; /* Verde Grama */
+}
+
+.card-casta-Munonoid,
+.card-casta-Lemon-Kingdom,
+.card-casta-Horse,
+.card-casta-Party-God {
+    background-color: #fffacd; /* Amarelo Padrão */
+}
+
+/* Ajuste para que o texto colorido (h3) seja visível no fundo escuro */
+.card-casta-Nightosphere-Vampire h3,
+.card-casta-Nightosphere h3,
+.card-casta-Undead h3,
+.card-casta-Lump-Space h3,
+.card-casta-Cosmic h3,
+.card-casta-Magic h3,
+.card-casta-Magic-Elastic h3,
+.card-casta-Wizard h3,
+.card-casta-Cosmic-Curse h3 {
+    color: #ffeb3b !important; /* Destaque amarelo para títulos em fundos escuros */
+}
+
+/* -------------------------------------- */
+/* NOVO: CORES PARA AS PONTUAÇÕES */
+/* -------------------------------------- */
+
+.player-score {
+    color: #4CAF50; /* Verde vibrante */
+    font-weight: 900;
+    font-size: 1.3em;
+}
+
+.opponent-score {
+    color: #FF5722; /* Laranja/Vermelho */
+    font-weight: 900;
+    font-size: 1.3em;
+}
+/* -------------------------------------- */
+/* NOVO: CORES PARA AS CONTAGENS DE BARALHO */
+/* -------------------------------------- */
+
+.player-deck-count {
+    color: #4CAF50; /* Verde vibrante (Igual ao Placar) */
+    font-weight: 900;
+}
+
+.opponent-deck-count {
+    color: #FF5722; /* Laranja/Vermelho (Igual ao Placar) */
+    font-weight: 900;
+}
+/* --- NOVO: ESTILO PARA O BOTÃO DO MANUAL --- */
+#manual-button {
+    margin-bottom: 15px !important; /* Mais espaço para separar do texto "Escolha" */
+    padding: 10px 20px !important; 
+    font-size: 16px !important;
+    background-color: #ffeb3b !important; /* Amarelo (BMO) para destaque */
+    color: #333 !important;
+    border: 3px solid #a0522d !important; /* Borda Marrom */
+    box-shadow: 3px 3px 0px #a0522d !important; 
+}
+
+#manual-button:hover:not(:disabled) {
+    background-color: #ffd700 !important;
+}
+
+#manual-button:active:not(:disabled) {
+    box-shadow: 1px 1px 0px #a0522d !important;
+    transform: translate(2px, 2px);
+}
